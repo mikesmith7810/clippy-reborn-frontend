@@ -45,6 +45,28 @@ The main process and renderer cannot communicate directly. All cross-process cal
 
 Edit `src/renderer/src/utils/responses.ts` — add a new rule to the `rules` array with a `match` predicate and a `reply` string. Responses are matched top-to-bottom; the first match wins.
 
-### Future: connecting to a backend
+### Connecting to the backend
 
-Replace (or extend) `getResponse()` in `responses.ts` with a `fetch()` call to your backend service. The renderer can call any HTTP endpoint directly.
+The companion backend lives in a separate repo at `../clippy-backend` (Spring Boot, Java).
+
+Replace `getResponse()` in `src/renderer/src/utils/responses.ts` with:
+
+```typescript
+export async function getResponse(input: string): Promise<string> {
+  const res = await fetch('http://localhost:8080/api/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: input })
+  })
+  if (!res.ok) throw new Error('Backend error')
+  const data = await res.json()
+  return data.reply
+}
+```
+
+`getResponse` will also need to become `async` — update the call site in `App.tsx` accordingly (the `handleSubmit` already uses a timeout pattern; replace that with an `await` on `getResponse`).
+
+**API contract:**
+- `POST http://localhost:8080/api/chat`
+- Request body: `{ "message": "<user text>" }`
+- Response body: `{ "reply": "<assistant response>" }`
