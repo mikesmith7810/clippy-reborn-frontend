@@ -26,6 +26,11 @@ export default function App() {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages])
 
+  const handleClear = () => {
+    setMessages([{ id: Date.now(), text: "Hi! I'm Clippy. Press Ctrl+/ anytime to summon me!", from: 'clippy' }])
+    setClippyState('idle')
+  }
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     const text = input.trim()
@@ -65,6 +70,7 @@ export default function App() {
 
       {/* Floating input bar */}
       <form onSubmit={handleSubmit} className="input-bar">
+        <button type="button" className="clear-btn" onClick={handleClear} title="Clear conversation">✕</button>
         <input
           ref={inputRef}
           type="text"

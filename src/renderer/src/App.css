@@ -193,3 +193,11 @@ body {
 
 .input-bar button:hover  { background: #484888; transform: scale(1.06); }
 .input-bar button:active { transform: scale(0.94); }
+
+.clear-btn {
+  background: rgba(0, 0, 0, 0.15) !important;
+  box-shadow: none !important;
+  font-size: 13px !important;
+}
+
+.clear-btn:hover { background: rgba(0, 0, 0, 0.28) !important; }
