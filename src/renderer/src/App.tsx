@@ -26,19 +26,17 @@ export default function App() {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages])
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     const text = input.trim()
     if (!text) return
     setMessages((prev) => [...prev, { id: Date.now(), text, from: 'user' }])
     setInput('')
     setClippyState('thinking')
-    setTimeout(() => {
-      const reply = getResponse(text)
-      setMessages((prev) => [...prev, { id: Date.now() + 1, text: reply, from: 'clippy' }])
-      setClippyState('talking')
-      setTimeout(() => setClippyState('idle'), 2000)
-    }, 500)
+    const reply = await getResponse(text)
+    setMessages((prev) => [...prev, { id: Date.now() + 1, text: reply, from: 'clippy' }])
+    setClippyState('talking')
+    setTimeout(() => setClippyState('idle'), 2000)
   }
 
   return (
