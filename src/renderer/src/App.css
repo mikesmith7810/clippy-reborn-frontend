@@ -86,6 +86,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 7px;
+  user-select: text;
 }
 
 /* hide scrollbar — it looks bad on transparent bg */
